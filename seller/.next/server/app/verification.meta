@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/verification/layout,_N_T_/verification/page,_N_T_/verification"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/432e786d834ad9f1e8e1555b1cdc70bc3eef237b5537082c8fbc4105bd7dd999/$/verification",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/verification/page"
+    },
+    "isFallback": false
+  }
+}

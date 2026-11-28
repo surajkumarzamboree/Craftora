@@ -1,0 +1,44 @@
+{
+    "name": "craftora/craftora-backend",
+    "description": "Craftora - Web-Based Handmade Products Selling Platform API Backend",
+    "type": "project",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Craftora Team"
+        }
+    ],
+    "require": {
+        "php": "^8.4 || ^8.5 || ^8.6",
+        "vlucas/phpdotenv": "^5.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "Craftora\\": "app/",
+            "Craftora\\Database\\Seeders\\": "database/seeders/"
+        },
+        "files": [
+            "app/Helpers/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Craftora\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "env:check": "@php scripts/verify-environment.php",
+        "migrate": "@php scripts/migrate.php",
+        "seed": "@php scripts/seed.php",
+        "admin:create": "@php scripts/create-admin.php",
+        "serve": "@php -S 127.0.0.1:8080 -t public router.php",
+        "test": "@php tests/runner.php",
+        "lint": "@php scripts/lint.php",
+        "analyse": "@php scripts/analyse.php",
+        "audit": "@php scripts/audit_runner.php"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

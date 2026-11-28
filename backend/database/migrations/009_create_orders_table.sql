@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS `orders` (
+    `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    `order_number` VARCHAR(32) NOT NULL UNIQUE,
+    `user_id` BIGINT UNSIGNED NOT NULL,
+    `subtotal` DECIMAL(10, 2) NOT NULL,
+    `shipping_amount` DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    `total_amount` DECIMAL(10, 2) NOT NULL,
+    `currency` VARCHAR(3) NOT NULL DEFAULT 'INR',
+    `payment_method` ENUM('CASH_ON_DELIVERY', 'DEMO_ONLINE') NOT NULL,
+    `payment_status` ENUM('PENDING', 'PAID', 'FAILED', 'CANCELLED', 'REFUNDED', 'PARTIALLY_REFUNDED') NOT NULL DEFAULT 'PENDING',
+    `order_status` ENUM('PENDING', 'CONFIRMED', 'PROCESSING', 'PARTIALLY_SHIPPED', 'SHIPPED', 'PARTIALLY_DELIVERED', 'DELIVERED', 'PARTIALLY_CANCELLED', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
+    `delivery_address_snapshot` JSON NOT NULL,
+    `customer_notes` TEXT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT `fk_orders_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT,
+    INDEX `idx_orders_user` (`user_id`),
+    INDEX `idx_orders_status` (`order_status`),
+    INDEX `idx_orders_payment_status` (`payment_status`),
+    INDEX `idx_orders_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS `order_details` (
+    `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    `order_id` BIGINT UNSIGNED NOT NULL,
+    `product_id` BIGINT UNSIGNED NOT NULL,
+    `seller_id` BIGINT UNSIGNED NOT NULL,
+    `product_name_snapshot` VARCHAR(200) NOT NULL,
+    `product_image_snapshot` VARCHAR(255) NULL,
+    `sku_snapshot` VARCHAR(64) NOT NULL,
+    `quantity` INT NOT NULL,
+    `unit_price` DECIMAL(10, 2) NOT NULL,
+    `subtotal` DECIMAL(10, 2) NOT NULL,
+    `fulfillment_status` ENUM('PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
+    `cancellation_reason` TEXT NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT `fk_order_details_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_order_details_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT,
+    CONSTRAINT `fk_order_details_seller` FOREIGN KEY (`seller_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT,
+    INDEX `idx_order_details_seller` (`seller_id`, `fulfillment_status`),
+    INDEX `idx_order_details_order` (`order_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

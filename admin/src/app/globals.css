@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 45 15% 97%; /* #F6F7F4 */
+    --foreground: 90 6% 15%; /* #252823 */
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 90 6% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 90 6% 15%;
+    --primary: 140 18% 25%; /* #344B3C */
+    --primary-foreground: 120 10% 96%; /* #F2F4F1 */
+    --secondary: 40 30% 95%; /* #F8F5EF */
+    --secondary-foreground: 90 6% 15%;
+    --muted: 80 10% 95%; /* #F1F3EF */
+    --muted-foreground: 34 10% 42%; /* #746B60 */
+    --accent: 21 42% 53%; /* #B87957 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 50% 48%; /* #B83D3D */
+    --destructive-foreground: 0 0% 100%;
+    --border: 37 32% 86%; /* #E8DFD1 */
+    --input: 100 10% 88%; /* #DFE4DC */
+    --ring: 140 18% 25%;
+    --radius: 8px;
+  }
+}
+
+body {
+  background-color: #F6F7F4;
+  color: #252823;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar for data tables and panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F3EF;
+}
+::-webkit-scrollbar-thumb {
+  background: #DFE4DC;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A5B6A7;
+}
+
+/* Number display tabbed font */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

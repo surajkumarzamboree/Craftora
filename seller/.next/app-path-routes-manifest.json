@@ -1,0 +1,18 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/page": "/",
+  "/register/page": "/register",
+  "/verification/page": "/verification",
+  "/login/page": "/login",
+  "/(studio)/orders/page": "/orders",
+  "/(studio)/dashboard/page": "/dashboard",
+  "/(studio)/products/[id]/edit/page": "/products/[id]/edit",
+  "/(studio)/products/new/page": "/products/new",
+  "/(studio)/products/page": "/products",
+  "/(studio)/orders/[id]/page": "/orders/[id]",
+  "/(studio)/inventory/page": "/inventory",
+  "/(studio)/reports/page": "/reports",
+  "/(studio)/earnings/page": "/earnings",
+  "/(studio)/shop/page": "/shop",
+  "/(studio)/settings/page": "/settings"
+}

@@ -1,0 +1,22 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/account/orders/[id]/page": "/account/orders/[id]",
+  "/account/page": "/account",
+  "/account/orders/page": "/account/orders",
+  "/account/settings/page": "/account/settings",
+  "/account/addresses/page": "/account/addresses",
+  "/categories/[slug]/page": "/categories/[slug]",
+  "/page": "/",
+  "/checkout/page": "/checkout",
+  "/checkout/payment/page": "/checkout/payment",
+  "/cart/page": "/cart",
+  "/orders/success/[id]/page": "/orders/success/[id]",
+  "/categories/page": "/categories",
+  "/products/[slug]/page": "/products/[slug]",
+  "/shops/[slug]/page": "/shops/[slug]",
+  "/search/page": "/search",
+  "/login/page": "/login",
+  "/register/page": "/register",
+  "/products/page": "/products"
+}

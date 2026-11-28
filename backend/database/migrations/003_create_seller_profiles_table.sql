@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS `seller_profiles` (
+    `id` BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    `user_id` BIGINT UNSIGNED NOT NULL UNIQUE,
+    `shop_name` VARCHAR(150) NOT NULL,
+    `shop_slug` VARCHAR(160) NOT NULL UNIQUE,
+    `description` TEXT NULL,
+    `logo_path` VARCHAR(255) NULL,
+    `business_address` TEXT NOT NULL,
+    `city` VARCHAR(100) NOT NULL,
+    `state` VARCHAR(100) NOT NULL,
+    `postal_code` VARCHAR(20) NOT NULL,
+    `verification_status` ENUM('PENDING', 'APPROVED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
+    `rejection_reason` TEXT NULL,
+    `approved_by` BIGINT UNSIGNED NULL,
+    `approved_at` DATETIME NULL,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT `fk_seller_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_seller_approved_by` FOREIGN KEY (`approved_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+    INDEX `idx_seller_verification_status` (`verification_status`),
+    INDEX `idx_seller_shop_name` (`shop_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,19 @@
+{
+  "/favicon.ico/route": "/favicon.ico",
+  "/_not-found/page": "/_not-found",
+  "/(auth)/login/page": "/login",
+  "/page": "/",
+  "/(dashboard)/audit-logs/page": "/audit-logs",
+  "/(dashboard)/customers/page": "/customers",
+  "/(dashboard)/orders/[id]/page": "/orders/[id]",
+  "/(dashboard)/dashboard/page": "/dashboard",
+  "/(dashboard)/orders/page": "/orders",
+  "/(dashboard)/products/page": "/products",
+  "/(dashboard)/payments/page": "/payments",
+  "/(dashboard)/sellers/page": "/sellers",
+  "/(dashboard)/sellers/[id]/page": "/sellers/[id]",
+  "/(dashboard)/reports/page": "/reports",
+  "/(dashboard)/products/[id]/page": "/products/[id]",
+  "/(dashboard)/categories/page": "/categories",
+  "/(dashboard)/settings/page": "/settings"
+}

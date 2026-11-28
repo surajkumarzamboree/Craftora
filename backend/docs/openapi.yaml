@@ -1,0 +1,426 @@
+openapi: 3.0.3
+info:
+  title: Craftora Handmade Marketplace API
+  description: |
+    Production-quality RESTful API backend for Craftora, a web-based handmade products marketplace.
+    Academic Project BCA BCSP-064.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local PHP Development Server
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: craftora_session
+      description: PHP Session cookie sent automatically with credentials include.
+    csrfToken:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+      description: CSRF verification token required for state-changing HTTP requests.
+
+  schemas:
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Operation completed successfully
+        data:
+          type: object
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: Validation failed
+        code:
+          type: string
+          example: VALIDATION_ERROR
+        errors:
+          type: object
+          nullable: true
+        requestId:
+          type: string
+          example: 9a7b5c3d1e2f4a8b
+
+    PaginationMeta:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 20
+        total:
+          type: integer
+          example: 45
+        totalPages:
+          type: integer
+          example: 3
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 6
+        name:
+          type: string
+          example: Rohan Gupta
+        email:
+          type: string
+          example: rohan.gupta@craftora.com
+        phone:
+          type: string
+          example: +919876520001
+        role:
+          type: string
+          enum: [ADMIN, SELLER, CUSTOMER]
+          example: CUSTOMER
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE, SUSPENDED]
+          example: ACTIVE
+        created_at:
+          type: string
+          format: date-time
+
+    SellerProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        user_id:
+          type: integer
+          example: 2
+        shop_name:
+          type: string
+          example: Mitti & Fire Ceramics
+        shop_slug:
+          type: string
+          example: mitti-and-fire
+        description:
+          type: string
+        city:
+          type: string
+          example: Jaipur
+        state:
+          type: string
+          example: Rajasthan
+        verification_status:
+          type: string
+          enum: [PENDING, APPROVED, REJECTED]
+          example: APPROVED
+
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Handcrafted Terracotta Urn Vase
+        slug:
+          type: string
+          example: handcrafted-terracotta-urn-vase
+        sku:
+          type: string
+          example: CRT-POT-0001
+        price:
+          type: string
+          example: "1450.00"
+        stock_quantity:
+          type: integer
+          example: 14
+        material:
+          type: string
+          example: Natural Red Terracotta
+        dimensions:
+          type: string
+          example: 18 cm x 18 cm x 28 cm
+        status:
+          type: string
+          enum: [DRAFT, ACTIVE, INACTIVE]
+        moderation_status:
+          type: string
+          enum: [PENDING, APPROVED, REJECTED]
+        is_featured:
+          type: integer
+          example: 1
+        primary_image:
+          type: string
+          nullable: true
+
+paths:
+  /health:
+    get:
+      summary: System health check
+      responses:
+        '200':
+          description: API is healthy
+
+  /ready:
+    get:
+      summary: System readiness probe
+      responses:
+        '200':
+          description: System ready
+        '503':
+          description: Service unavailable
+
+  /auth/csrf:
+    get:
+      summary: Get CSRF Token
+      responses:
+        '200':
+          description: Returns CSRF token
+
+  /auth/register/customer:
+    post:
+      summary: Register customer account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, phone, password, confirmPassword]
+              properties:
+                name: { type: string }
+                email: { type: string }
+                phone: { type: string }
+                password: { type: string }
+                confirmPassword: { type: string }
+      responses:
+        '201':
+          description: Customer created
+        '422':
+          description: Validation error
+
+  /auth/register/seller:
+    post:
+      summary: Register artisan seller account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, phone, password, confirmPassword, shopName, shopDescription, businessAddress, city, state, postalCode]
+      responses:
+        '201':
+          description: Seller created (status PENDING)
+
+  /auth/login:
+    post:
+      summary: Authenticate user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: Successfully authenticated
+
+  /auth/me:
+    get:
+      summary: Get current authenticated user
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: User profile
+
+  /categories:
+    get:
+      summary: List active categories
+      responses:
+        '200':
+          description: List of categories
+
+  /products:
+    get:
+      summary: Browse marketplace products with filters
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: minPrice
+          in: query
+          schema: { type: number }
+        - name: maxPrice
+          in: query
+          schema: { type: number }
+        - name: inStock
+          in: query
+          schema: { type: boolean }
+        - name: sortBy
+          in: query
+          schema: { type: string, enum: [newest, price_asc, price_desc, name_asc, featured] }
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20 }
+      responses:
+        '200':
+          description: Paginated product listing
+
+  /products/featured:
+    get:
+      summary: Get featured products
+      responses:
+        '200':
+          description: Featured products array
+
+  /products/{slug}:
+    get:
+      summary: Get single product details
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Product details with images
+
+  /cart:
+    get:
+      summary: Get shopping cart
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Shopping cart with items and subtotal
+    delete:
+      summary: Clear shopping cart
+      security:
+        - cookieAuth: []
+        - csrfToken: []
+      responses:
+        '200':
+          description: Cart cleared
+
+  /cart/items:
+    post:
+      summary: Add item to shopping cart
+      security:
+        - cookieAuth: []
+        - csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, quantity]
+              properties:
+                productId: { type: integer }
+                quantity: { type: integer }
+      responses:
+        '201':
+          description: Item added
+
+  /checkout/preview:
+    post:
+      summary: Calculate checkout preview
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Checkout preview breakdown
+
+  /checkout/place-order:
+    post:
+      summary: Transactional order checkout
+      security:
+        - cookieAuth: []
+        - csrfToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [addressId, paymentMethod]
+              properties:
+                addressId: { type: integer }
+                paymentMethod: { type: string, enum: [CASH_ON_DELIVERY, DEMO_ONLINE] }
+                customerNotes: { type: string }
+                idempotencyKey: { type: string }
+      responses:
+        '201':
+          description: Order created successfully
+        '409':
+          description: Idempotency conflict
+        '422':
+          description: Insufficient stock or validation error
+
+  /customer/orders:
+    get:
+      summary: List customer orders
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Customer order list
+
+  /seller/products:
+    get:
+      summary: List seller products
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Seller products list
+    post:
+      summary: Create draft product
+      security:
+        - cookieAuth: []
+        - csrfToken: []
+      responses:
+        '201':
+          description: Draft product created
+
+  /seller/dashboard/overview:
+    get:
+      summary: Get seller dashboard statistics
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Scoped seller dashboard metrics
+
+  /admin/dashboard/overview:
+    get:
+      summary: Platform administrator dashboard metrics
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Admin overview metrics

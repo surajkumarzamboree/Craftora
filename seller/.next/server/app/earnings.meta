@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(studio)/layout,_N_T_/(studio)/earnings/layout,_N_T_/(studio)/earnings/page,_N_T_/earnings"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/b50202f532bde1fa78d48546501897e53754d9fa870dd359b306fd359dc678a5/$/earnings",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/(studio)/earnings/page"
+    },
+    "isFallback": false
+  }
+}

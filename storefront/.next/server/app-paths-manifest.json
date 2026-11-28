@@ -1,0 +1,22 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/about/page": "app/about/page.js",
+  "/account/orders/[id]/page": "app/account/orders/[id]/page.js",
+  "/account/page": "app/account/page.js",
+  "/account/orders/page": "app/account/orders/page.js",
+  "/account/settings/page": "app/account/settings/page.js",
+  "/account/addresses/page": "app/account/addresses/page.js",
+  "/categories/[slug]/page": "app/categories/[slug]/page.js",
+  "/page": "app/page.js",
+  "/checkout/page": "app/checkout/page.js",
+  "/checkout/payment/page": "app/checkout/payment/page.js",
+  "/cart/page": "app/cart/page.js",
+  "/orders/success/[id]/page": "app/orders/success/[id]/page.js",
+  "/categories/page": "app/categories/page.js",
+  "/products/[slug]/page": "app/products/[slug]/page.js",
+  "/shops/[slug]/page": "app/shops/[slug]/page.js",
+  "/search/page": "app/search/page.js",
+  "/login/page": "app/login/page.js",
+  "/register/page": "app/register/page.js",
+  "/products/page": "app/products/page.js"
+}

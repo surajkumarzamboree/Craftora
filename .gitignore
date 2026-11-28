@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+.env.testing
+
+# Dependencies
+vendor/
+node_modules/
+
+# Storage & logs
+backend/storage/logs/*.log
+backend/storage/uploads/*/*
+!backend/storage/uploads/*/.gitkeep
+backend/storage/sessions/*
+!backend/storage/sessions/.gitkeep
+backend/storage/cache/*
+!backend/storage/cache/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Testing & analysis cache
+.phpunit.cache/
+.phpunit.result.cache
+.phpstan.cache/

@@ -1,0 +1,344 @@
+{
+  "info": {
+    "name": "Craftora API Collection",
+    "description": "Postman API Collection for Craftora Handmade Marketplace (BCA BCSP-064)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "csrfToken", "value": "" },
+    { "key": "userId", "value": "6" },
+    { "key": "sellerId", "value": "2" },
+    { "key": "categoryId", "value": "2" },
+    { "key": "productId", "value": "1" },
+    { "key": "addressId", "value": "1" },
+    { "key": "orderId", "value": "1" },
+    { "key": "orderItemId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "Readiness Probe",
+          "request": { "method": "GET", "url": "{{baseUrl}}/ready" }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Get CSRF Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.data && jsonData.data.csrfToken) {",
+                  "    pm.collectionVariables.set('csrfToken', jsonData.data.csrfToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/csrf" }
+        },
+        {
+          "name": "Customer Registration",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Rohan Gupta\",\n  \"email\": \"rohan.gupta@craftora.com\",\n  \"phone\": \"+919876520001\",\n  \"password\": \"Customer@Craftora2026!\",\n  \"confirmPassword\": \"Customer@Craftora2026!\"\n}" },
+            "url": "{{baseUrl}}/auth/register/customer"
+          }
+        },
+        {
+          "name": "Seller Registration",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"email\": \"priya.sharma@craftora.com\",\n  \"phone\": \"+919876510001\",\n  \"password\": \"Seller@Craftora2026!\",\n  \"confirmPassword\": \"Seller@Craftora2026!\",\n  \"shopName\": \"Mitti & Fire Ceramics\",\n  \"shopDescription\": \"Wheel-thrown terracotta and stoneware ceramics.\",\n  \"businessAddress\": \"14 Artisan Studio Road\",\n  \"city\": \"Jaipur\",\n  \"state\": \"Rajasthan\",\n  \"postalCode\": \"302001\"\n}" },
+            "url": "{{baseUrl}}/auth/register/seller"
+          }
+        },
+        {
+          "name": "User Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@craftora.com\",\n  \"password\": \"Admin@Craftora2026!\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Authenticated User (Me)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        },
+        {
+          "name": "User Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Marketplace",
+      "item": [
+        {
+          "name": "List Active Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/categories" }
+        },
+        {
+          "name": "Get Category by Slug",
+          "request": { "method": "GET", "url": "{{baseUrl}}/categories/pottery-and-ceramics" }
+        },
+        {
+          "name": "Browse Products (Filtered & Paginated)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products?page=1&limit=20&sortBy=newest",
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "sortBy", "value": "newest" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Featured Products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products/featured" }
+        },
+        {
+          "name": "Single Product Details",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products/handcrafted-terracotta-urn-vase" }
+        },
+        {
+          "name": "Related Products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products/handcrafted-terracotta-urn-vase/related" }
+        },
+        {
+          "name": "Artisan Shop Details",
+          "request": { "method": "GET", "url": "{{baseUrl}}/shops/mitti-and-fire" }
+        },
+        {
+          "name": "Artisan Shop Products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/shops/mitti-and-fire/products" }
+        }
+      ]
+    },
+    {
+      "name": "Customer",
+      "item": [
+        {
+          "name": "Get Customer Addresses",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customer/addresses" }
+        },
+        {
+          "name": "Add Customer Address",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Rohan Gupta\",\n  \"phone\": \"+919876520001\",\n  \"addressLine1\": \"Flat 402, Shanti Vihar Apartments\",\n  \"city\": \"Bengaluru\",\n  \"state\": \"Karnataka\",\n  \"postalCode\": \"560038\"\n}" },
+            "url": "{{baseUrl}}/customer/addresses"
+          }
+        },
+        {
+          "name": "Set Default Address",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }],
+            "url": "{{baseUrl}}/customer/addresses/{{addressId}}/default"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "Get Shopping Cart",
+          "request": { "method": "GET", "url": "{{baseUrl}}/cart" }
+        },
+        {
+          "name": "Add Item to Cart",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"productId\": {{productId}},\n  \"quantity\": 1\n}" },
+            "url": "{{baseUrl}}/cart/items"
+          }
+        },
+        {
+          "name": "Update Cart Item Quantity",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"quantity\": 2\n}" },
+            "url": "{{baseUrl}}/cart/items/{{productId}}"
+          }
+        },
+        {
+          "name": "Remove Item from Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }],
+            "url": "{{baseUrl}}/cart/items/{{productId}}"
+          }
+        },
+        {
+          "name": "Clear Shopping Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }],
+            "url": "{{baseUrl}}/cart"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Checkout",
+      "item": [
+        {
+          "name": "Preview Checkout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"addressId\": {{addressId}}\n}" },
+            "url": "{{baseUrl}}/checkout/preview"
+          }
+        },
+        {
+          "name": "Place Order (Transactional Checkout)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"addressId\": {{addressId}},\n  \"paymentMethod\": \"DEMO_ONLINE\",\n  \"customerNotes\": \"Please leave with security.\",\n  \"idempotencyKey\": \"chk_unique_key_001\"\n}" },
+            "url": "{{baseUrl}}/checkout/place-order"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Customer Orders List",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customer/orders" }
+        },
+        {
+          "name": "Customer Order Details",
+          "request": { "method": "GET", "url": "{{baseUrl}}/customer/orders/{{orderId}}" }
+        },
+        {
+          "name": "Customer Cancel Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Changed mind before shipment\"\n}" },
+            "url": "{{baseUrl}}/customer/orders/{{orderId}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seller",
+      "item": [
+        {
+          "name": "Get Seller Profile",
+          "request": { "method": "GET", "url": "{{baseUrl}}/seller/profile" }
+        },
+        {
+          "name": "Seller Dashboard Overview",
+          "request": { "method": "GET", "url": "{{baseUrl}}/seller/dashboard/overview" }
+        },
+        {
+          "name": "Seller Products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/seller/products" }
+        },
+        {
+          "name": "Create Draft Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Handmade Clay Teacup\",\n  \"categoryId\": 2,\n  \"description\": \"Minimalist handmade clay teacup.\",\n  \"price\": 450.00,\n  \"stockQuantity\": 20,\n  \"material\": \"Clay\"\n}" },
+            "url": "{{baseUrl}}/seller/products"
+          }
+        },
+        {
+          "name": "Update Item Fulfillment Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"PROCESSING\"\n}" },
+            "url": "{{baseUrl}}/seller/orders/{{orderId}}/items/{{orderItemId}}/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administrator",
+      "item": [
+        {
+          "name": "Admin Overview Metrics",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/dashboard/overview" }
+        },
+        {
+          "name": "Approve Seller",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }],
+            "url": "{{baseUrl}}/admin/sellers/{{sellerId}}/approve"
+          }
+        },
+        {
+          "name": "Approve Product",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }],
+            "url": "{{baseUrl}}/admin/products/{{productId}}/approve"
+          }
+        },
+        {
+          "name": "Confirm COD Collection",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "X-CSRF-Token", "value": "{{csrfToken}}" }],
+            "url": "{{baseUrl}}/admin/payments/1/confirm-cod"
+          }
+        },
+        {
+          "name": "Audit Logs",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/audit-logs" }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Admin Sales Report (JSON)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/reports/sales" }
+        },
+        {
+          "name": "Admin Sales Report (CSV Export)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/admin/reports/sales?format=csv" }
+        },
+        {
+          "name": "Seller Sales Report (JSON)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/seller/reports/sales" }
+        }
+      ]
+    }
+  ]
+}
